@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-surface-950: #050508;
+  --color-surface-900: #0a0b10;
+  --color-surface-850: #0f1118;
+  --color-surface-800: #141720;
+  --color-surface-700: #1c202c;
+  --color-accent-cyan: #22d3ee;
+  --color-accent-violet: #a78bfa;
+  --color-accent-fuchsia: #e879f9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface-950 text-zinc-300 antialiased font-sans;
+    background-image:
+      radial-gradient(ellipse 120% 80% at 50% -20%, rgba(34, 211, 238, 0.12), transparent),
+      radial-gradient(ellipse 80% 50% at 100% 50%, rgba(167, 139, 250, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 0% 80%, rgba(232, 121, 249, 0.06), transparent);
+    background-attachment: fixed;
+  }
+}
+
+/* subtle grid */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass {
+  @apply border border-white/[0.08] bg-white/[0.03] backdrop-blur-xl;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent;
+}

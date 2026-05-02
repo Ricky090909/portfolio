@@ -1,0 +1,39 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.14.1
+    ports:
+      - '6333:6333'
+      - '6334:6334'
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      # Host 8001 avoids hijacking 127.0.0.1:8000 when local uvicorn --host 127.0.0.1 is still running.
+      - '8001:8000'
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-dev-change-me-use-strong-secret}
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: '*'
+    depends_on:
+      - qdrant
+      - redis
+    volumes:
+      # Mount so /app/.env matches host. After adding/changing this line: `docker compose up -d --force-recreate api` (restart is not enough).
+      - ./backend/.env:/app/.env:ro
+      # Live backend code from host (otherwise the image only updates when you rebuild).
+      - ./backend/app:/app/app:ro
+      - api_data:/app/data
+
+volumes:
+  qdrant_storage:
+  api_data:
